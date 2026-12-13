@@ -187,3 +187,16 @@ def test_reshape_copy_false_returns_a_view_without_deprecation():
 def test_reshape_copy_false_rejects_an_input_that_needs_a_copy():
     with pytest.raises((ValueError, AttributeError)):
         xp.reshape(np.arange(12).reshape(3, 4).T, (2, 6), copy=False)
+
+
+@pytest.mark.parametrize("axis", [0, -1])
+def test_stable_descending_sort_preserves_signed_zero_order(axis):
+    x = xp.asarray([[0.0, 2.0, -0.0, -1.0], [-0.0, 1.0, 0.0, 3.0]])
+    if axis == 0:
+        x = x.T
+
+    result = xp.sort(x, axis=axis, descending=True, stable=True)
+    indices = xp.argsort(x, axis=axis, descending=True, stable=True)
+    expected = np.take_along_axis(x, indices, axis=axis)
+    np.testing.assert_array_equal(result, expected)
+    np.testing.assert_array_equal(np.signbit(result), np.signbit(expected))
