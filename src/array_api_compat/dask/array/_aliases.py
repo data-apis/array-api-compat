@@ -195,9 +195,6 @@ from dask.array import right_shift as bitwise_right_shift
 
 
 # dask.array.clip does not work unless all three arguments are provided.
-# Furthermore, the masking workaround in common._aliases.clip cannot work with
-# dask (meaning uint64 promoting to float64 is going to just be unfixed for
-# now).
 def clip(
     x: Array,
     /,
@@ -214,6 +211,16 @@ def clip(
     def _isscalar(a: float | Array | None, /) -> TypeIs[float | None]:
         return a is None or isinstance(a, (int, float))
 
+    def _as_bound(a: float | Array, /) -> Array:
+        # Preserve weak promotion before turning Python integers into arrays.
+        # In particular, a uint64 array combined with an int64 bound would
+        # otherwise be promoted to float64, losing precision before the cast back.
+        if type(a) is int and np.issubdtype(x.dtype, np.integer):
+            info = np.iinfo(x.dtype)
+            if info.min <= a <= info.max:
+                return da.asarray(a, dtype=x.dtype)
+        return da.asarray(a)
+
     min_shape = () if _isscalar(min) else min.shape
     max_shape = () if _isscalar(max) else max.shape
 
@@ -221,9 +228,9 @@ def clip(
     result_shape = np.broadcast_shapes(x.shape, min_shape, max_shape)
 
     if min is not None:
-        min = da.broadcast_to(da.asarray(min), result_shape)
+        min = da.broadcast_to(_as_bound(min), result_shape)
     if max is not None:
-        max = da.broadcast_to(da.asarray(max), result_shape)
+        max = da.broadcast_to(_as_bound(max), result_shape)
 
     if min is None and max is None:
         return da.positive(x)
