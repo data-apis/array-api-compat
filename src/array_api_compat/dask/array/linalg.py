@@ -33,7 +33,17 @@ def qr(  # type: ignore[no-redef]
         raise ValueError("dask arrays only support using mode='reduced'")
     return QRResult(*da.linalg.qr(x, **kwargs))
 trace = get_xp(da)(_linalg.trace)
-cholesky = get_xp(da)(_linalg.cholesky)
+def cholesky(  # type: ignore[no-redef]
+    x: Array,
+    /,
+    *,
+    upper: bool = False,
+    **kwargs: object,
+) -> Array:
+    kwargs.setdefault("lower", not upper)
+    return da.linalg.cholesky(x, **kwargs)
+
+
 matrix_rank = get_xp(da)(_linalg.matrix_rank)
 matrix_norm = get_xp(da)(_linalg.matrix_norm)
 

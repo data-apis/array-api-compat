@@ -186,3 +186,21 @@ def test_sort_argsort_meta(xp, func):
     # Note: np.sort(array_api_strict.asarray(0)) would return a numpy array
     assert isinstance(d, typ)
     np.testing.assert_array_equal(d, getattr(np, func)(a.compute()))
+
+
+@pytest.mark.parametrize("upper", [None, False, True])
+@pytest.mark.parametrize("dtype", [np.float32, np.float64, np.complex64, np.complex128])
+def test_cholesky_triangle_and_conjugation(xp, upper, dtype):
+    complex_type = np.issubdtype(dtype, np.complexfloating)
+    off_diagonal = 2 + 1j if complex_type else 2
+    matrix = np.array(
+        [[4, off_diagonal], [np.conj(off_diagonal), 3]], dtype=dtype
+    )
+    factor = np.linalg.cholesky(matrix)
+    expected = factor.conj().T if upper else factor
+    kwargs = {} if upper is None else {"upper": upper}
+    array = da.from_array(matrix, chunks=matrix.shape)
+    with assert_no_compute():
+        actual = xp.linalg.cholesky(array, **kwargs)
+    assert actual.dtype == matrix.dtype
+    np.testing.assert_allclose(actual.compute(), expected, rtol=1e-6)
