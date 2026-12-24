@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 from builtins import bool as py_bool
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
@@ -134,7 +134,25 @@ matrix_transpose = get_xp(da)(_aliases.matrix_transpose)
 vecdot = get_xp(da)(_aliases.vecdot)
 nonzero = get_xp(da)(_aliases.nonzero)
 matmul = get_xp(np)(_aliases.matmul)
-tensordot = get_xp(np)(_aliases.tensordot)
+def tensordot(
+    x1: Array,
+    x2: Array,
+    /,
+    *,
+    axes: int | tuple[Sequence[int], Sequence[int]] = 2,
+) -> Array:
+    return _tensordot(x1, x2, axes)
+
+
+def _tensordot(
+    lhs: Array,
+    rhs: Array,
+    axes: int | tuple[Sequence[int], Sequence[int]] = 2,
+) -> Array:
+    lhs, rhs = da.asarray(lhs), da.asarray(rhs)
+    result = da.tensordot(lhs, rhs, axes=axes)
+    # Dask's reduction widens narrow integers; the Array API does not.
+    return result.astype(np.result_type(lhs.dtype, rhs.dtype), copy=False)
 sign = get_xp(np)(_aliases.sign)
 finfo = get_xp(np)(_aliases.finfo)
 iinfo = get_xp(np)(_aliases.iinfo)
