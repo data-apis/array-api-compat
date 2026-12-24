@@ -96,6 +96,19 @@ def test_clip_no_compute(xp):
         xp.clip(a, 1, 8)
 
 
+@pytest.mark.parametrize(
+    ("lower", "upper"),
+    [(1, None), (None, 2**63 - 1), (1, 2**63 - 1)],
+)
+def test_clip_uint64_with_integer_bounds(xp, lower, upper):
+    values = np.array([0, 2**63 - 2, 2**63 + 2, 2**64 - 1], dtype=np.uint64)
+    x = da.from_array(values, chunks=2)
+    with assert_no_compute():
+        result = xp.clip(x, lower, upper)
+    assert result.dtype == x.dtype
+    np.testing.assert_array_equal(result.compute(), np.clip(values, lower, upper))
+
+
 @pytest.mark.parametrize("chunks", (5, 10))
 def test_sort_argsort_nocompute(xp, chunks):
     with assert_no_compute():
