@@ -186,3 +186,26 @@ def test_sort_argsort_meta(xp, func):
     # Note: np.sort(array_api_strict.asarray(0)) would return a numpy array
     assert isinstance(d, typ)
     np.testing.assert_array_equal(d, getattr(np, func)(a.compute()))
+
+
+@pytest.mark.parametrize("namespace", ["top", "linalg"])
+@pytest.mark.parametrize(
+    ("lhs", "rhs", "lhs_dtype", "rhs_dtype", "axes"),
+    [
+        ([100, 100], [2, 2], np.uint8, np.uint8, 1),
+        ([100, 100], [1, 1], np.int8, np.int8, ([0], [0])),
+        ([100, 100], [2, 2], np.int8, np.uint8, 1),
+        ([100, 100], [2, 2], np.uint8, np.uint8, 0),
+    ],
+)
+def test_tensordot_preserves_promoted_dtype(
+    xp, namespace, lhs, rhs, lhs_dtype, rhs_dtype, axes,
+):
+    lhs = np.array(lhs, dtype=lhs_dtype)
+    rhs = np.array(rhs, dtype=rhs_dtype)
+    expected = np.tensordot(lhs, rhs, axes=axes)
+    tensordot = xp.tensordot if namespace == "top" else xp.linalg.tensordot
+    with assert_no_compute():
+        actual = tensordot(da.from_array(lhs, chunks=1), da.from_array(rhs, chunks=1), axes=axes)
+    assert actual.dtype == expected.dtype
+    np.testing.assert_array_equal(actual.compute(), expected)

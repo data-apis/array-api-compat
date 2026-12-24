@@ -5,7 +5,7 @@ from typing import Literal
 import dask.array as da
 
 # The `matmul` and `tensordot` functions are in both the main and linalg namespaces
-from dask.array import matmul, outer, tensordot
+from dask.array import matmul, outer
 
 # Exports
 from ..._internal import clone_module, get_xp
@@ -14,6 +14,7 @@ from ...common._typing import Array
 
 __all__ = clone_module("dask.array.linalg", globals())
 
+from ._aliases import _tensordot as tensordot
 from ._aliases import matrix_transpose, vecdot
 
 EighResult = _linalg.EighResult
