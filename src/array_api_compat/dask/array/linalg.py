@@ -44,7 +44,7 @@ matrix_norm = get_xp(da)(_linalg.matrix_norm)
 def svd(x: Array, full_matrices: bool = True, **kwargs: object) -> SVDResult:  # type: ignore[no-redef]
     if full_matrices:
         raise ValueError("full_matrices=True is not supported by dask.")
-    return da.linalg.svd(x, coerce_signs=False, **kwargs)
+    return SVDResult(*da.linalg.svd(x, coerce_signs=False, **kwargs))
 
 def svdvals(x: Array) -> Array:
     # TODO: can't avoid computing U or V for dask
