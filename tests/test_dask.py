@@ -202,3 +202,15 @@ def test_sort_argsort_meta(xp, func):
     # Note: np.sort(array_api_strict.asarray(0)) would return a numpy array
     assert isinstance(d, typ)
     np.testing.assert_array_equal(d, getattr(np, func)(a.compute()))
+
+
+def test_svd_named_result_no_compute(xp):
+    x = da.from_array([[3.0, 0.0], [0.0, 2.0], [0.0, 0.0]], chunks=(2, 2))
+    with assert_no_compute():
+        result = xp.linalg.svd(x, full_matrices=False)
+        u, s, vh = result
+        assert result.U is u
+        assert result.S is s
+        assert result.Vh is vh
+
+    np.testing.assert_allclose(s.compute(), [3.0, 2.0])
