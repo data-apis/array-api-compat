@@ -5,9 +5,9 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Tests" href="tests.html"><link rel="prev" title="Special Considerations" href="special-considerations.html">
 
-    <link rel="shortcut icon" href="../_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="../_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Implementation Notes - array-api-compat 1.17.0.dev0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -249,7 +249,7 @@ the same logic between multiple libraries are in <code class="docutils literal n
 These functions are defined like</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="c1"># In array_api_compat/common/_aliases.py</span>
 
-<span class="k">def</span> <span class="nf">acos</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">xp</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">acos</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="n">xp</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -260,9 +260,9 @@ these functions, which automatically removes the <code class="docutils literal n
 function signature and replaces it with the corresponding array library, like</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="c1"># In array_api_compat/numpy/_aliases.py</span>
 
-<span class="kn">from</span> <span class="nn">..common</span> <span class="kn">import</span> <span class="n">_aliases</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..common</span><span class="w"> </span><span class="kn">import</span> <span class="n">_aliases</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">acos</span> <span class="o">=</span> <span class="n">get_xp</span><span class="p">(</span><span class="n">np</span><span class="p">)(</span><span class="n">_aliases</span><span class="o">.</span><span class="n">acos</span><span class="p">)</span>
 </pre></div>
@@ -271,9 +271,9 @@ function signature and replaces it with the corresponding array library, like</p
 <p>Similarly, for CuPy:</p>
 <div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="c1"># In array_api_compat/cupy/_aliases.py</span>
 
-<span class="kn">from</span> <span class="nn">..common</span> <span class="kn">import</span> <span class="n">_aliases</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..common</span><span class="w"> </span><span class="kn">import</span> <span class="n">_aliases</span>
 
-<span class="kn">import</span> <span class="nn">cupy</span> <span class="k">as</span> <span class="nn">cp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
 
 <span class="n">acos</span> <span class="o">=</span> <span class="n">get_xp</span><span class="p">(</span><span class="n">cp</span><span class="p">)(</span><span class="n">_aliases</span><span class="o">.</span><span class="n">acos</span><span class="p">)</span>
 </pre></div>

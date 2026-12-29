@@ -5,9 +5,9 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Helper Functions" href="helper-functions.html">
 
-    <link rel="shortcut icon" href="_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>array-api-compat 1.17.0.dev0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -271,7 +271,7 @@ version</a> of the standard.</p>
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
 <p>The typical usage of this library will be to get the corresponding array API
 compliant namespace from the input arrays using <a class="reference internal" href="helper-functions.html#array_api_compat.array_namespace" title="array_api_compat.array_namespace"><code class="xref py py-func docutils literal notranslate"><span class="pre">array_namespace()</span></code></a>, like</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">your_function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">your_function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
     <span class="n">xp</span> <span class="o">=</span> <span class="n">array_api_compat</span><span class="o">.</span><span class="n">array_namespace</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
     <span class="c1"># Now use xp as the array library namespace</span>
     <span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">xp</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -279,16 +279,16 @@ compliant namespace from the input arrays using <a class="reference internal" hr
 </div>
 <p>If you wish to have library-specific code-paths, you can import the
 corresponding wrapped namespace for each library, like</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">array_api_compat.numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">array_api_compat.numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </pre></div>
 </div>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">array_api_compat.cupy</span> <span class="k">as</span> <span class="nn">cp</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">array_api_compat.cupy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cp</span>
 </pre></div>
 </div>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">array_api_compat.torch</span> <span class="k">as</span> <span class="nn">torch</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">array_api_compat.torch</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">torch</span>
 </pre></div>
 </div>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">array_api_compat.dask</span> <span class="k">as</span> <span class="nn">da</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">array_api_compat.dask</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">da</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -304,8 +304,8 @@ namespace, except that functions that are part of the array API are wrapped so
 that they have the correct array API behavior. In each case, the array object
 used will be the same array object from the wrapped library.</p>
 </section>
-<section id="difference-between-array-api-compat-and-array-api-strict">
-<span id="array-api-strict"></span><h2>Difference between <code class="docutils literal notranslate"><span class="pre">array_api_compat</span></code> and <code class="docutils literal notranslate"><span class="pre">array_api_strict</span></code><a class="headerlink" href="#difference-between-array-api-compat-and-array-api-strict" title="Link to this heading">¶</a></h2>
+<section id="array-api-strict">
+<span id="difference-between-array-api-compat-and-array-api-strict"></span><h2>Difference between <code class="docutils literal notranslate"><span class="pre">array_api_compat</span></code> and <code class="docutils literal notranslate"><span class="pre">array_api_strict</span></code><a class="headerlink" href="#array-api-strict" title="Link to this heading">¶</a></h2>
 <p><a class="reference external" href="https://data-apis.org/array-api-strict/"><code class="docutils literal notranslate"><span class="pre">array_api_strict</span></code></a> is a
 strict minimal implementation of the array API standard, formerly known as
 <code class="docutils literal notranslate"><span class="pre">numpy.array_api</span></code> (see <a class="reference external" href="https://numpy.org/neps/nep-0047-array-api-standard.html">NEP
@@ -451,7 +451,7 @@ libraries.</p>
 <li><a class="reference internal" href="#">Array API compatibility library</a><ul>
 <li><a class="reference internal" href="#installation">Installation</a></li>
 <li><a class="reference internal" href="#usage">Usage</a></li>
-<li><a class="reference internal" href="#difference-between-array-api-compat-and-array-api-strict">Difference between <code class="docutils literal notranslate"><span class="pre">array_api_compat</span></code> and <code class="docutils literal notranslate"><span class="pre">array_api_strict</span></code></a></li>
+<li><a class="reference internal" href="#array-api-strict">Difference between <code class="docutils literal notranslate"><span class="pre">array_api_compat</span></code> and <code class="docutils literal notranslate"><span class="pre">array_api_strict</span></code></a></li>
 <li><a class="reference internal" href="#vendoring">Vendoring</a></li>
 <li><a class="reference internal" href="#scope">Scope</a></li>
 </ul>

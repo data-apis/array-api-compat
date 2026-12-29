@@ -5,9 +5,9 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Changelog" href="changelog.html"><link rel="prev" title="Helper Functions" href="helper-functions.html">
 
-    <link rel="shortcut icon" href="_static/favicon.png"><!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+    <link rel="shortcut icon" href="_static/favicon.png"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Supported Array Libraries - array-api-compat 1.17.0.dev0 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=acfd86a5" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -295,7 +295,7 @@ version.</p>
 <code class="docutils literal notranslate"><span class="pre">__array_namespace__</span></code> and <code class="docutils literal notranslate"><span class="pre">to_device</span></code> methods, so the corresponding helper
 functions <a class="reference internal" href="helper-functions.html#array_api_compat.array_namespace" title="array_api_compat.array_namespace"><code class="xref py py-func docutils literal notranslate"><span class="pre">array_namespace()</span></code></a> and <a class="reference internal" href="helper-functions.html#array_api_compat.to_device" title="array_api_compat.to_device"><code class="xref py py-func docutils literal notranslate"><span class="pre">to_device()</span></code></a> in this
 library should be used instead.</p></li>
-<li><p>The <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Tensor.size.html#torch.Tensor.size" title="(in PyTorch v2.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">x.size()</span></code></a> attribute on
+<li><p>The <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Tensor.size.html#torch.Tensor.size" title="(in PyTorch v2.16)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">x.size()</span></code></a> attribute on
 <code class="docutils literal notranslate"><span class="pre">torch.Tensor</span></code> is a method that behaves differently from the
 <a class="reference external" href="https://data-apis.org/array-api/draft/API_specification/generated/array_api.array.size.html"><code class="docutils literal notranslate"><span class="pre">x.size</span></code></a>
 attribute in the spec. Use the <a class="reference internal" href="helper-functions.html#array_api_compat.size" title="array_api_compat.size"><code class="xref py py-func docutils literal notranslate"><span class="pre">size()</span></code></a> helper function as a
@@ -322,14 +322,14 @@ do not support floating-point <code class="docutils literal notranslate"><span c
 exactly match the spec for functions that are not wrapped at all.</p></li>
 </ul>
 </section>
-<section id="jax">
-<span id="jax-support"></span><h2><a class="reference external" href="https://jax.readthedocs.io/en/latest/">JAX</a><a class="headerlink" href="#jax" title="Link to this heading">¶</a></h2>
+<section id="jax-support">
+<span id="jax"></span><h2><a class="reference external" href="https://jax.readthedocs.io/en/latest/">JAX</a><a class="headerlink" href="#jax-support" title="Link to this heading">¶</a></h2>
 <p>Unlike the other libraries supported here, JAX array API support is contained
 entirely in the JAX library. The JAX array API support is tracked at
 <a class="reference external" href="https://github.com/google/jax/issues/18353">https://github.com/google/jax/issues/18353</a>.</p>
 </section>
-<section id="mparray">
-<span id="mparray-support"></span><h2><a class="reference external" href="https://github.com/mdhaber/mparray">mparray</a><a class="headerlink" href="#mparray" title="Link to this heading">¶</a></h2>
+<section id="mparray-support">
+<span id="mparray"></span><h2><a class="reference external" href="https://github.com/mdhaber/mparray">mparray</a><a class="headerlink" href="#mparray-support" title="Link to this heading">¶</a></h2>
 <p>mparray implements the Array API directly, so there is no
 <code class="docutils literal notranslate"><span class="pre">array_api_compat.mparray</span></code> wrapper. <code class="docutils literal notranslate"><span class="pre">array_namespace()</span></code> returns the native
 <code class="docutils literal notranslate"><span class="pre">mparray</span></code> namespace, and compatibility support consists of library
@@ -359,20 +359,20 @@ that you find under the <code class="docutils literal notranslate"><span class="
 Other methods may only be partially implemented or return incorrect results at times.</p></li>
 </ul>
 </section>
-<section id="sparse">
-<span id="sparse-support"></span><h2><a class="reference external" href="https://sparse.pydata.org/en/stable/">Sparse</a><a class="headerlink" href="#sparse" title="Link to this heading">¶</a></h2>
+<section id="sparse-support">
+<span id="sparse"></span><h2><a class="reference external" href="https://sparse.pydata.org/en/stable/">Sparse</a><a class="headerlink" href="#sparse-support" title="Link to this heading">¶</a></h2>
 <p>Similar to JAX, <code class="docutils literal notranslate"><span class="pre">sparse</span></code> Array API support is contained directly in <code class="docutils literal notranslate"><span class="pre">sparse</span></code>.</p>
 </section>
-<section id="ndonnx">
-<span id="ndonnx-support"></span><h2><a class="reference external" href="https://github.com/quantco/ndonnx">ndonnx</a><a class="headerlink" href="#ndonnx" title="Link to this heading">¶</a></h2>
+<section id="ndonnx-support">
+<span id="ndonnx"></span><h2><a class="reference external" href="https://github.com/quantco/ndonnx">ndonnx</a><a class="headerlink" href="#ndonnx-support" title="Link to this heading">¶</a></h2>
 <p>Similar to JAX, <code class="docutils literal notranslate"><span class="pre">ndonnx</span></code> Array API support is contained directly in <code class="docutils literal notranslate"><span class="pre">ndonnx</span></code>.</p>
 </section>
-<section id="dpnp">
-<span id="dpnp-support"></span><h2><a class="reference external" href="https://github.com/IntelPython/dpnp">dpnp</a><a class="headerlink" href="#dpnp" title="Link to this heading">¶</a></h2>
+<section id="dpnp-support">
+<span id="dpnp"></span><h2><a class="reference external" href="https://github.com/IntelPython/dpnp">dpnp</a><a class="headerlink" href="#dpnp-support" title="Link to this heading">¶</a></h2>
 <p>Similar to JAX, <code class="docutils literal notranslate"><span class="pre">dpnp</span></code> Array API support is contained directly in <code class="docutils literal notranslate"><span class="pre">dpnp</span></code>.</p>
 </section>
-<section id="array-api-strict">
-<span id="array-api-strict-support"></span><h2><a class="reference external" href="https://data-apis.org/array-api-strict/">array-api-strict</a><a class="headerlink" href="#array-api-strict" title="Link to this heading">¶</a></h2>
+<section id="array-api-strict-support">
+<span id="array-api-strict"></span><h2><a class="reference external" href="https://data-apis.org/array-api-strict/">array-api-strict</a><a class="headerlink" href="#array-api-strict-support" title="Link to this heading">¶</a></h2>
 <p>array-api-strict exists only to test support for the Array API, so it does not need any wrappers.</p>
 </section>
 </section>
@@ -442,13 +442,13 @@ Other methods may only be partially implemented or return incorrect results at t
 <li><a class="reference internal" href="#">Supported Array Libraries</a><ul>
 <li><a class="reference internal" href="#numpy-and-cupy">NumPy and CuPy</a></li>
 <li><a class="reference internal" href="#pytorch">PyTorch</a></li>
-<li><a class="reference internal" href="#jax">JAX</a></li>
-<li><a class="reference internal" href="#mparray">mparray</a></li>
+<li><a class="reference internal" href="#jax-support">JAX</a></li>
+<li><a class="reference internal" href="#mparray-support">mparray</a></li>
 <li><a class="reference internal" href="#dask">Dask</a></li>
-<li><a class="reference internal" href="#sparse">Sparse</a></li>
-<li><a class="reference internal" href="#ndonnx">ndonnx</a></li>
-<li><a class="reference internal" href="#dpnp">dpnp</a></li>
-<li><a class="reference internal" href="#array-api-strict">array-api-strict</a></li>
+<li><a class="reference internal" href="#sparse-support">Sparse</a></li>
+<li><a class="reference internal" href="#ndonnx-support">ndonnx</a></li>
+<li><a class="reference internal" href="#dpnp-support">dpnp</a></li>
+<li><a class="reference internal" href="#array-api-strict-support">array-api-strict</a></li>
 </ul>
 </li>
 </ul>
