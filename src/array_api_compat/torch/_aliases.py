@@ -943,7 +943,7 @@ def round(x: Array, /, **kwargs) -> Array:
         out = kwargs.pop('out', None)
         res_r = torch.round(x.real, **kwargs)
         res_i = torch.round(x.imag, **kwargs)
-        res = res_r + 1j*res_i
+        res = torch.complex(res_r, res_i)
         if out is not None:
             out.copy_(res)
             return out

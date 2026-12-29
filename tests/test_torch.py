@@ -238,3 +238,22 @@ def test_binary_python_scalars_promotion():
     x = xp.asarray([1., 5.], dtype=xp.float64)
     assert xp.maximum(3.0, x).dtype == xp.float64
     assert xp.all(xp.less(3, x) == xp.asarray([False, True]))
+
+
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
+@pytest.mark.parametrize("decimals", [-1, 0, 1])
+@pytest.mark.parametrize("use_out", [False, True])
+def test_round_complex_preserves_components(dtype, decimals, use_out):
+    real = torch.tensor([1.25, -3.25, 0., -0., float("inf"), float("nan")], dtype=dtype)
+    imag = torch.tensor([float("inf"), -float("inf"), -0., float("nan"), 5.25, 0.], dtype=dtype)
+    x = torch.complex(real, imag)
+    expected_real = torch.round(real, decimals=decimals)
+    expected_imag = torch.round(imag, decimals=decimals)
+    out = torch.empty_like(x) if use_out else None
+    actual = xp.round(x, decimals=decimals, out=out)
+    if use_out:
+        assert actual is out
+    assert actual.dtype == x.dtype
+    for got, expected in ((actual.real, expected_real), (actual.imag, expected_imag)):
+        torch.testing.assert_close(got, expected, rtol=0, atol=0, equal_nan=True)
+        assert torch.equal(torch.signbit(got[expected == 0]), torch.signbit(expected[expected == 0]))
