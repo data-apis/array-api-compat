@@ -65,6 +65,13 @@ finfo = get_xp(np)(_aliases.finfo)
 iinfo = get_xp(np)(_aliases.iinfo)
 
 
+def can_cast(from_: DType | Array, to: DType, /, **kwargs: Any) -> py_bool:
+    # NumPy 1.x otherwise uses the value of a zero-dimensional array.
+    if isinstance(from_, np.ndarray):
+        from_ = from_.dtype
+    return np.can_cast(from_, to, **kwargs)
+
+
 # asarray also adds the copy keyword, which is not present in numpy 1.0.
 # asarray() is different enough between numpy, cupy, and dask, the logic
 # complicated enough that it's easier to define it separately for each module
@@ -283,6 +290,7 @@ __all__ = _aliases.__all__ + [
     "atan2",
     "atanh",
     "clip",
+    "can_cast",
     "ceil",
     "floor",
     "trunc",
