@@ -165,6 +165,33 @@ def test_numpy_clip_readonly_integer_bounds(dtype, bound_name, broadcast, use_ou
     assert not bound.flags.writeable
 
 
+@pytest.mark.parametrize("readonly", [False, True])
+def test_numpy_clip_preserves_mixed_dtype_bounds(readonly):
+    x = xp.asarray([[1, 20], [50, 60]], dtype=np.uint8)
+    lower = xp.asarray([-100, 30], dtype=np.int16)
+    upper = xp.asarray([40, 300], dtype=np.int16)
+    lower.flags.writeable = upper.flags.writeable = not readonly
+    out = xp.empty_like(x)
+
+    result = xp.clip(x, lower, upper, out=out)
+
+    np.testing.assert_array_equal(result, [[1, 30], [40, 60]])
+    assert np.shares_memory(result, out)
+    np.testing.assert_array_equal(lower, [-100, 30])
+    np.testing.assert_array_equal(upper, [40, 300])
+
+
+def test_numpy_clip_narrower_integer_bounds():
+    x = xp.asarray([0, 5, 500], dtype=np.int64)
+    lower = xp.asarray([1, 2, 3], dtype=np.int8)
+    upper = xp.asarray([7, 8, 9], dtype=np.int8)
+
+    result = xp.clip(x, lower, upper)
+
+    np.testing.assert_array_equal(result, [1, 5, 9])
+    assert result.dtype == x.dtype
+
+
 def test_matrix_is_not_array_api_obj():
     assert is_array_api_obj(np.asarray(3))
     assert is_array_api_obj(np.float64(3))
