@@ -574,6 +574,9 @@ def count_nonzero(
     axis: int | tuple[int, ...] | None = None,
     keepdims: bool = False,
 ) -> Array:
+    # torch.count_nonzero reduces over all axes if dim=()
+    if axis == ():
+        return (x != 0).to(torch.int64)
     result = torch.count_nonzero(x, dim=axis)
     if keepdims:
         if isinstance(axis, int):

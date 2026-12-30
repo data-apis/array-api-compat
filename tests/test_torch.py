@@ -2,6 +2,7 @@
 """
 import itertools
 
+import numpy as np
 import pytest
 
 try:
@@ -257,3 +258,25 @@ def test_round_complex_preserves_components(dtype, decimals, use_out):
     for got, expected in ((actual.real, expected_real), (actual.imag, expected_imag)):
         torch.testing.assert_close(got, expected, rtol=0, atol=0, equal_nan=True)
         assert torch.equal(torch.signbit(got[expected == 0]), torch.signbit(expected[expected == 0]))
+
+
+@pytest.mark.parametrize("keepdims", [False, True])
+@pytest.mark.parametrize(
+    "x",
+    [
+        torch.tensor([[0, 1, 2], [3, 0, 0]]),
+        torch.tensor([0.0, -0.0, 1.5, float("nan")]),
+        torch.tensor([0j, 1j]),
+        torch.tensor([True, False]),
+        torch.tensor(3),
+        torch.empty((0, 2)),
+    ],
+    ids=["int", "float", "complex", "bool", "0d", "empty"],
+)
+def test_count_nonzero_empty_axis(x, keepdims):
+    # No axes are reduced, so every element is counted on its own
+    res = xp.count_nonzero(x, axis=(), keepdims=keepdims)
+    expected = np.count_nonzero(x.numpy(), axis=(), keepdims=keepdims)
+    assert res.dtype == torch.int64
+    assert res.shape == x.shape
+    assert res.tolist() == expected.tolist()
