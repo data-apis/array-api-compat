@@ -202,3 +202,7 @@ array_api_tests/test_dlpack.py::test_from_dlpack
 
 # reshape copy=False code path does not handle scalars under NumPy < 2
 array_api_tests/test_manipulation_functions.py::test_reshape
+
+# std and var return inf instead of NaN when M - correction <= 0 (unless all
+# elements are equal), as NumPy clamps the divisor M - correction at 0
+array_api_tests/test_special_cases.py::test_no_degrees_of_freedom
