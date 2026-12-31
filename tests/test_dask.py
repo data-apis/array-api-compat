@@ -214,3 +214,62 @@ def test_svd_named_result_no_compute(xp):
         assert result.Vh is vh
 
     np.testing.assert_allclose(s.compute(), [3.0, 2.0])
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+@pytest.mark.parametrize("scalar_kind", ["python_int", "python_float", "0d"])
+@pytest.mark.parametrize("value", [-1, 2, 7])
+def test_searchsorted_scalar_no_compute(xp, side, scalar_kind, value):
+    # Exercise the public namespace returned for a chunked, sorted array.
+    # Duplicate values straddle a chunk boundary.
+    values = np.array([0, 2, 2, 4, 6], dtype=np.float32)
+    x = da.from_array(values, chunks=2)
+    scalar = {
+        "python_int": value,
+        "python_float": float(value),
+        "0d": da.from_delayed(
+            dask.delayed(lambda: np.asarray(value, dtype=np.float64))(),
+            shape=(),
+            dtype=np.float64,
+        ),
+    }[scalar_kind]
+    with assert_no_compute():
+        result = xp.searchsorted(x, scalar, side=side)
+    assert isinstance(result, da.Array)
+    assert result.shape == ()
+    assert result.dtype == np.dtype(np.intp)
+    assert result.compute() == np.searchsorted(values, value, side=side)
+
+
+@pytest.mark.parametrize("side", ["left", "right"])
+@pytest.mark.parametrize("as_array", [False, True])
+def test_searchsorted_scalar_dtype(xp, side, as_array):
+    # The Python float should be treated like a 0-d float32 array.
+    # In float64, it is slightly greater than the stored float32 value.
+    a = da.from_array(np.array([1.0], dtype=np.float32), chunks=1)
+    value = 1.0 + 2**-26
+    if as_array:
+        # An explicitly typed float64 array retains its higher precision.
+        value = da.asarray(value, dtype=np.float64)
+    with assert_no_compute():
+        result = xp.searchsorted(a, value, side=side)
+    assert result.shape == ()
+    assert result.compute() == (1 if as_array or side == "right" else 0)
+
+
+def test_searchsorted_python_uint64_precision(xp):
+    # The lookup must not promote uint64 to float64 and lose integer precision.
+    v = 2**63
+    a = da.from_array(np.array([v, v + 1], dtype=np.uint64), chunks=1)
+    with assert_no_compute():
+        result = xp.searchsorted(a, v + 1)
+    assert result.compute() == 1
+
+
+def test_searchsorted_preserves_array_shape(xp):
+    a = da.arange(8, chunks=2)
+    values = da.from_array([[-1, 2], [3, 8]], chunks=(1, 2))
+    with assert_no_compute():
+        result = xp.searchsorted(a, values, side="right")
+    assert result.shape == values.shape
+    np.testing.assert_array_equal(result.compute(), [[0, 3], [4, 8]])

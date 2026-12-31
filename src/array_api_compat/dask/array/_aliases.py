@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from builtins import bool as py_bool
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 if TYPE_CHECKING:
     from typing_extensions import TypeIs
@@ -337,6 +337,34 @@ def argsort(
     return restore(x)
 
 
+def searchsorted(
+    x1: Array,
+    x2: Array | int | float,
+    /,
+    *,
+    side: Literal["left", "right"] = "left",
+    sorter: Array | None = None,
+) -> Array:
+    """
+    Array API compatibility wrapper for searchsorted().
+    """
+    if isinstance(x2, (int, float)):
+        # Compatible Python scalars use the array's dtype. Do not truncate
+        # a floating-point search value when x1 has an integer dtype.
+        dtype = (
+            x1.dtype
+            if isinstance(x2, int) or np.issubdtype(x1.dtype, np.floating)
+            else None
+        )
+        x2 = da.asarray(x2, dtype=dtype, like=x1)
+
+    # Dask needs array-valued blocks; its block search attempts to assign
+    # into the result of np.searchsorted, which is scalar for 0-d inputs.
+    if x2.ndim == 0:
+        return da.searchsorted(x1, x2[None], side=side, sorter=sorter)[0]
+    return da.searchsorted(x1, x2, side=side, sorter=sorter)
+
+
 # dask.array.count_nonzero does not have keepdims
 def count_nonzero(
     x: Array,
@@ -353,6 +381,7 @@ def count_nonzero(
 
 __all__ = [
     "broadcast_shapes",
+    "searchsorted",
     "count_nonzero",
     "bool",
     "int8", "int16", "int32", "int64",
