@@ -49,8 +49,15 @@ array_api_tests/test_operators_and_elementwise_functions.py::test_acos
 array_api_tests/test_operators_and_elementwise_functions.py::test_atan
 array_api_tests/test_operators_and_elementwise_functions.py::test_asin
 
-# Torch bug for remainder in some cases with large values
+# Vectorized CPU remainder can return NaN for finite inputs with a large quotient.
+# https://github.com/pytorch/pytorch/issues/193753
 array_api_tests/test_operators_and_elementwise_functions.py::test_remainder[remainder(x1, x2)]
+array_api_tests/test_operators_and_elementwise_functions.py::test_remainder[__mod__(x, s)]
+array_api_tests/test_operators_and_elementwise_functions.py::test_remainder[__imod__(x, s)]
+array_api_tests/test_operators_and_elementwise_functions.py::test_remainder[__imod__(x1, x2)]
+# Array % array can also promote 0-D operands incorrectly.
+# https://github.com/pytorch/pytorch/issues/86074
+array_api_tests/test_operators_and_elementwise_functions.py::test_remainder[__mod__(x1, x2)]
 
 # unique_all cannot be implemented because torch's unique does not support
 # returning indices
