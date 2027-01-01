@@ -181,14 +181,24 @@ def test_numpy_clip_preserves_mixed_dtype_bounds(readonly):
     np.testing.assert_array_equal(upper, [40, 300])
 
 
-def test_numpy_clip_narrower_integer_bounds():
+@pytest.mark.parametrize("container", [np.asarray, list, tuple])
+def test_numpy_clip_narrower_integer_bounds(container):
     x = xp.asarray([0, 5, 500], dtype=np.int64)
     lower = xp.asarray([1, 2, 3], dtype=np.int8)
     upper = xp.asarray([7, 8, 9], dtype=np.int8)
 
-    result = xp.clip(x, lower, upper)
+    result = xp.clip(x, container(lower), container(upper))
 
     np.testing.assert_array_equal(result, [1, 5, 9])
+    assert result.dtype == x.dtype
+
+
+def test_numpy_clip_uint64_list_upper_bound():
+    x = xp.asarray([9, 12], dtype=np.uint64)
+
+    result = xp.clip(x, max=[10, 10])
+
+    np.testing.assert_array_equal(result, [9, 10])
     assert result.dtype == x.dtype
 
 
