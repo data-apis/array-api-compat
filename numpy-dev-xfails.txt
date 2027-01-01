@@ -39,3 +39,6 @@ array_api_tests/test_special_cases.py::test_unary[expm1(real(x_i) is NaN and ima
 array_api_tests/test_special_cases.py::test_unary[sqrt(real(x_i) is +infinity and isfinite(imag(x_i)) and imag(x_i) > 0) -> +0 + infinity j]
 array_api_tests/test_special_cases.py::test_unary[tanh(real(x_i) is +infinity and isfinite(imag(x_i)) and imag(x_i) > 0) -> 1 + 0j]
 
+# std and var return inf instead of NaN when M - correction <= 0 (unless all
+# elements are equal), as NumPy clamps the divisor M - correction at 0
+array_api_tests/test_special_cases.py::test_no_degrees_of_freedom
