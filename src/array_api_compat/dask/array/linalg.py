@@ -48,7 +48,7 @@ def svd(x: Array, full_matrices: bool = True, **kwargs: object) -> SVDResult:  #
 
 def svdvals(x: Array) -> Array:
     # TODO: can't avoid computing U or V for dask
-    _, s, _ =  svd(x)
+    _, s, _ = svd(x, full_matrices=False)
     return s
 
 vector_norm = get_xp(da)(_linalg.vector_norm)
