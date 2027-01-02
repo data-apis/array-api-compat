@@ -512,6 +512,10 @@ def sort(
     # as the default whereas cupy.sort uses kind=None.
     if stable:
         kwargs["kind"] = "stable"
+        if descending:
+            # Reverse the input too, so the final flip preserves the order
+            # of equal values (e.g. +0.0 and -0.0), as in argsort.
+            x = xp.flip(x, axis=axis)
     res = xp.sort(x, axis=axis, **kwargs)
     if descending:
         res = xp.flip(res, axis=axis)
