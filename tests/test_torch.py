@@ -257,3 +257,13 @@ def test_round_complex_preserves_components(dtype, decimals, use_out):
     for got, expected in ((actual.real, expected_real), (actual.imag, expected_imag)):
         torch.testing.assert_close(got, expected, rtol=0, atol=0, equal_nan=True)
         assert torch.equal(torch.signbit(got[expected == 0]), torch.signbit(expected[expected == 0]))
+
+
+def test_broadcast_shapes():
+    assert xp.broadcast_shapes((2, 1), (3,)) == (2, 3)
+    assert xp.broadcast_shapes() == ()
+    # torch raises a RuntimeError, the standard requires a ValueError
+    with pytest.raises(ValueError):
+        xp.broadcast_shapes((2, 3), (4,))
+    with pytest.raises(ValueError):
+        xp.broadcast_shapes((2, 3), (1,), (2, 4))

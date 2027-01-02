@@ -754,6 +754,15 @@ def broadcast_arrays(*arrays: Array) -> tuple[Array, ...]:
     shape = torch.broadcast_shapes(*[a.shape for a in arrays])
     return tuple(torch.broadcast_to(a, shape) for a in arrays)
 
+
+def broadcast_shapes(*shapes: tuple[int, ...]) -> tuple[int, ...]:
+    # torch.broadcast_shapes raises a RuntimeError for incompatible shapes,
+    # the standard requires a ValueError.
+    try:
+        return torch.broadcast_shapes(*shapes)
+    except RuntimeError as e:
+        raise ValueError(str(e)) from e
+
 # Note that these named tuples aren't actually part of the standard namespace,
 # but I don't see any issue with exporting the names here regardless.
 from ..common._aliases import (UniqueAllResult, UniqueCountsResult,
@@ -972,7 +981,7 @@ __all__ = ['asarray', 'result_type', 'can_cast',
            'not_equal', 'pow', 'remainder', 'subtract', 'max',
            'min', 'clip', 'unstack', 'cumulative_sum', 'cumulative_prod', 'sort',
            'argsort', 'prod', 'sum', 'any', 'all', 'mean', 'std', 'var', 'concat',
-           'squeeze', 'broadcast_to', 'flip', 'roll', 'nonzero', 'where', 'reshape',
+           'squeeze', 'broadcast_to', 'broadcast_shapes', 'flip', 'roll', 'nonzero', 'where', 'reshape',
            'arange', 'eye', 'linspace', 'full', 'ones', 'zeros', 'empty',
            'tril', 'triu', 'expand_dims', 'astype', 'broadcast_arrays',
            'UniqueAllResult', 'UniqueCountsResult', 'UniqueInverseResult',
