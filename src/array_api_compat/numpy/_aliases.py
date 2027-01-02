@@ -158,8 +158,12 @@ def clip(
 
     # Handle cases where the bounds are outside the range of the integer input dtype
     # this covers integer arrays for float and integer bounds
-    # Also handle cases where the min/max are arrays/lists (replace values below min with iinfo.min and above max with iinfo.max)
     if np.issubdtype(dtype, np.integer):
+        if isinstance(min, (list, tuple)):
+            min = np.asarray(min)
+        if isinstance(max, (list, tuple)):
+            max = np.asarray(max)
+
         # Copy array bounds only when clipping is needed. Even an empty masked
         # assignment can fail for read-only bounds or a narrower bound dtype.
         if np.issubdtype(type(min), np.integer) and min <= np.iinfo(dtype).min:
@@ -171,11 +175,7 @@ def clip(
             if below.any():
                 min = min.copy()
                 min[below] = np.iinfo(dtype).min
-        elif isinstance(min, (list,tuple)):
-            min = np.asarray(min)
-            min[min < np.iinfo(dtype).min] = np.iinfo(dtype).min
-            
-        
+
         if np.issubdtype(type(max), np.integer) and max >= np.iinfo(dtype).max:
             max = None
         elif np.issubdtype(type(max), np.floating) and max > np.iinfo(dtype).max:
@@ -185,10 +185,7 @@ def clip(
             if above.any():
                 max = max.copy()
                 max[above] = np.iinfo(dtype).max
-        elif isinstance(max, (list,tuple)):
-            max = np.asarray(max)
-            max[max > np.iinfo(dtype).max] = np.iinfo(dtype).max
-    
+
     # In the case of downcasting floats numpy replaces out of bounds with inf 
     # This automatically handles those cases
     
